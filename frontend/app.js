@@ -558,8 +558,8 @@
       return `<section class="quality-cycle-group" data-quality-cycle-group="${escapeHtml(cycle.cycleId)}"><h2>${heading} · ${formatDate(cycle.start)} a ${formatDate(cycle.end)}</h2>${cards}</section>`;
     }).join('');
     el('#qualityQueue').innerHTML = qualityMarkup || '<div class="empty-state">Nenhum ciclo de pesquisa ativo neste momento.</div>';
-    const campaigns = records.filter(item => isCampaignOrder(item) && !isNoReturn('Campanha 6+ meses', item));
-    el('#campaignQueue').innerHTML = campaigns.length ? campaigns.map(item => makeCard(item, 'campaign', 'Campanha 6+ meses')).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
+    const campaigns = records.filter(item => isCampaignOrder(item) && !isNoReturn('Campanha de seis meses', item));
+    el('#campaignQueue').innerHTML = campaigns.length ? campaigns.map(item => makeCard(item, 'campaign', 'Campanha de seis meses')).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
     const phonePeople = state.customers.filter(person => !state.contacts.some(c => String(c.customerId) === String(person.id) && isPhoneReturnMarked(c)) && !isNoReturn('Contatos via telefone', { id: person.id, customerId: person.id }));
     el('#phoneQueue').innerHTML = phonePeople.length ? phonePeople.map(person => { const service = latestServiceForCustomer(person.id); return service ? makeCard(service, 'phone', 'Contatos via telefone') : makeCard({ id: person.id, customerId: person.id, service: 'Sem serviço', serviceDate: '', technician: '', status: '', recordKind: 'none' }, 'phone', 'Contatos via telefone'); }).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
     const withoutOrders = state.customers.filter(person => isNoOsEligible(person) && !isNoReturn('Clientes sem OS', person));
