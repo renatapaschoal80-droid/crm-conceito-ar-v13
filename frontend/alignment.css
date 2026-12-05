@@ -138,3 +138,8 @@
   #page-services .catalog-category-heading .badge{font-size:8px}
   #page-history .history-panel{padding:10px}
 }
+
+
+/* Ações da lista de contatos sem retorno: mantém o mesmo padrão visual dos cartões existentes. */
+#page-no-return .no-return-origin{display:inline-flex;align-items:center;padding:3px 7px;border:1px solid rgba(95,164,170,.42);border-radius:999px;color:#a9d3d7;font-size:8px;font-weight:750}
+#page-no-return .contact-card{min-width:0}
