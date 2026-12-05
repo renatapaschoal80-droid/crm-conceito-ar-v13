@@ -5,6 +5,39 @@
   const el = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => [...root.querySelectorAll(selector)];
   let state = { revision: null, customers: [], serviceOrders: [], serviceSummaries: [], services: [], contacts: [] };
+  const NO_RETURN_STORAGE_KEY = 'crm-no-return-v1';
+  function loadNoReturnItems() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(NO_RETURN_STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(item => item && typeof item.key === 'string') : [];
+    } catch (_) { return []; }
+  }
+  let noReturnItems = loadNoReturnItems();
+  function saveNoReturnItems() {
+    try { localStorage.setItem(NO_RETURN_STORAGE_KEY, JSON.stringify(noReturnItems)); }
+    catch (_) { throw Error('Não foi possível guardar a lista “Contato sem retorno” neste navegador.'); }
+  }
+  function noReturnKey(source, item) {
+    const customerId = String(item.customerId ?? item.id);
+    if (source === 'Contatos via telefone' || source === 'Clientes sem OS') return `${source}|cliente|${customerId}`;
+    return `${source}|${item.recordKind || 'order'}|${item.id}`;
+  }
+  function isNoReturn(source, item) {
+    return noReturnItems.some(entry => entry.key === noReturnKey(source, item));
+  }
+  function moveToNoReturn(source, kind, item) {
+    const key = noReturnKey(source, item);
+    if (noReturnItems.some(entry => entry.key === key)) return;
+    noReturnItems.push({ key, source, kind, customerId: String(item.customerId ?? item.id),
+      recordId: String(item.id), recordKind: item.recordKind || '', movedAt: new Date().toISOString() });
+    saveNoReturnItems();
+    renderQueues();
+  }
+  function undoNoReturn(key) {
+    noReturnItems = noReturnItems.filter(entry => entry.key !== key);
+    saveNoReturnItems();
+    renderQueues();
+  }
   let loading = false;
   let channel;
   const requestKeys = new WeakMap();
@@ -444,7 +477,13 @@
     return `<div class="workflow"><div class="workflow-grid"><label>Data do retorno<input type="date" data-queue-return-date value="${dateISO()}"></label><label class="wide">Resposta<textarea data-queue-response maxlength="1000"></textarea></label><label class="wide">Observação<textarea data-queue-note maxlength="10000"></textarea></label><button type="button" class="secondary" ${action}>Marcar retorno</button><span class="notice" aria-live="polite"></span></div></div>`;
   }
 
-  function makeCard(item, kind, source, qualityCycle = null) {
+  function noReturnAction(entry, undo = false) {
+    return undo
+      ? `<button type="button" class="action" data-no-return-undo="${escapeHtml(entry.key)}">Desfazer</button>`
+      : `<button type="button" class="action" data-no-return="${escapeHtml(entry.key)}" data-no-return-source="${escapeHtml(entry.source)}" data-no-return-kind="${escapeHtml(entry.kind)}" data-no-return-customer="${escapeHtml(entry.customerId)}" data-no-return-id="${escapeHtml(entry.recordId)}" data-no-return-record-kind="${escapeHtml(entry.recordKind)}">Sem retorno</button>`;
+  }
+
+  function makeCard(item, kind, source, qualityCycle = null, inNoReturn = false, originalSource = source) {
     const person = customer(item.customerId) || {};
     const phone = preferredPhone(person);
     const type = kind === 'quality' ? 'Pesquisa de qualidade' : kind === 'campaign' ? 'Campanha de seis meses' : 'Ligação telefônica';
@@ -455,10 +494,48 @@
       const text = `Olá, ${person.name}! Tudo bem? 😊 Aqui é a Renata, da Conceito Ar Condicionado. Estou passando para saber como ficou o serviço de ${item.service}, realizado no dia ${formatDate(item.serviceDate)}. Ficou tudo como você esperava? Se puder, me conta por aqui. E, se tiver qualquer problema ou precisar de ajuda, estou à disposição. 💙 Obrigada!`;
       whatsapp = `<button type="button" class="action" data-whatsapp="${escapeHtml(item.id)}" data-text="${escapeHtml(text)}" data-phone="${escapeHtml(phone)}">Abrir WhatsApp</button>`;
     }
+    const keyItem = kind === 'phone' ? { ...item, customerId: item.customerId } : item;
+    const action = inNoReturn
+      ? noReturnAction({ key: noReturnKey(originalSource, keyItem) }, true)
+      : noReturnAction({ key: noReturnKey(source, keyItem), source, kind, customerId: item.customerId, recordId: item.id, recordKind: item.recordKind || '' });
+    const origin = inNoReturn ? `<span class="no-return-origin">Origem: ${escapeHtml(originalSource)}</span>` : '';
     return `<article class="contact-card"${kind === 'quality' && qualityCycle ? ` data-quality-cycle="${escapeHtml(qualityCycle.cycleId)}"` : ''}><div class="contact-head"><div>
       <div class="contact-title">${escapeHtml(person.name || '')} <span class="badge">${escapeHtml(type)}</span></div>
-      <div class="contact-details"><span><strong>${escapeHtml(serviceReference)}:</strong> ${escapeHtml(item.service)} · ${formatDate(item.serviceDate)}</span><span><strong>Técnico:</strong> ${escapeHtml(item.technician || '—')} · ${escapeHtml(serviceStatusLabel(item.status))}</span>${kind === 'campaign' && campaignRetryDate(item.customerId, item) ? `<span>Próxima tentativa sugerida: ${formatDate(campaignRetryDate(item.customerId, item))}</span>` : ''}<span>Telefone: ${escapeHtml(phone || '—')}</span></div>
-      </div><div class="row-actions">${call}${whatsapp}</div></div>${contactWorkflow(item, type, source)}${pendingReturnMarkup(item, type)}</article>`;
+      <div class="contact-details"><span><strong>${escapeHtml(serviceReference)}:</strong> ${escapeHtml(item.service)} · ${formatDate(item.serviceDate)}</span><span><strong>Técnico:</strong> ${escapeHtml(item.technician || '—')} · ${escapeHtml(serviceStatusLabel(item.status))}</span>${kind === 'campaign' && campaignRetryDate(item.customerId, item) ? `<span>Próxima tentativa sugerida: ${formatDate(campaignRetryDate(item.customerId, item))}</span>` : ''}<span>Telefone: ${escapeHtml(phone || '—')}</span>${origin}</div>
+      </div><div class="row-actions">${call}${whatsapp}${action}</div></div>${contactWorkflow(item, type, source)}${pendingReturnMarkup(item, type)}</article>`;
+  }
+
+  function makeNoOsCard(person, inNoReturn = false, originalSource = 'Clientes sem OS') {
+    const pending = state.contacts.filter(c => String(c.customerId) === String(person.id) && ['Contato sem OS','Clientes sem OS','Cliente sem OS'].includes(c.type) && !hasResponse(c))
+      .sort((a,b) => String(b.sentDate || '').localeCompare(String(a.sentDate || '')))[0];
+    const phone = preferredPhone(person);
+    const wa = phone ? `<button type="button" class="action" data-client-whatsapp="${escapeHtml(person.id)}" data-phone="${escapeHtml(phone)}">Abrir WhatsApp</button>` : '';
+    const call = phone ? `<a class="action" href="${escapeHtml(telHref(phone))}" aria-label="Ligar ${escapeHtml(phone)}">Ligar</a>` : '';
+    const action = inNoReturn
+      ? noReturnAction({ key: noReturnKey(originalSource, person) }, true)
+      : noReturnAction({ key: noReturnKey('Clientes sem OS', person), source: 'Clientes sem OS', kind: 'no-os', customerId: person.id, recordId: person.id, recordKind: '' });
+    const origin = inNoReturn ? `<span class="no-return-origin">Origem: ${escapeHtml(originalSource)}</span>` : '';
+    return `<article class="contact-card noos-card"><div class="contact-head"><div><div class="contact-title">${escapeHtml(person.name)} <span class="badge pending">● Pendente</span></div></div></div><div class="noos-actions">${call}${wa}${action}</div><div class="contact-details noos-meta"><span><strong>Telefone:</strong> ${escapeHtml(phone || '—')}</span><span><strong>Canal:</strong> ${escapeHtml(pending?.channel || 'Não informado')}</span><span><strong>Próximo contato:</strong> ${formatDate(pending?.nextEligibility || '')}</span><span><strong>OS:</strong> Não informada</span>${origin}</div><div class="workflow noos-workflow"><strong>Acompanhamento do contato</strong><label>Canal do contato<select data-noos-channel><option${pending?.channel === 'Não informado' ? ' selected' : ''}>Não informado</option><option${pending?.channel === 'WhatsApp' ? ' selected' : ''}>WhatsApp</option><option${pending?.channel === 'Telefone' ? ' selected' : ''}>Telefone</option><option${pending?.channel === 'Outro' ? ' selected' : ''}>Outro</option></select></label><div class="noos-status">Status: ${pending?.status || 'Aguardando envio'}<br><small>Sem OS associada.</small></div><label>Data do envio (registro)<input type="date" data-noos-date value="${pending?.sentDate || dateISO()}"></label><label>Data do retorno<input type="date" data-noos-return-date value="${pending?.returnDate || dateISO()}"></label><label class="wide">Comentário/resposta do cliente<textarea data-noos-response maxlength="1000" placeholder="Registre aqui o que a pessoa respondeu."></textarea></label><div class="noos-buttons"><button type="button" class="secondary" data-noos-send="${escapeHtml(person.id)}">Marcar envio</button>${pending ? `<button type="button" class="primary" data-noos-return="${escapeHtml(pending.id)}">Marcar retorno</button>` : `<button type="button" class="primary" data-noos-new-return="${escapeHtml(person.id)}">Marcar retorno</button>`}</div><span class="notice" aria-live="polite"></span></div></article>`;
+  }
+
+  function renderNoReturnQueue() {
+    const cards = noReturnItems.map(entry => {
+      if (entry.kind === 'no-os') {
+        const person = customer(entry.customerId);
+        return person ? makeNoOsCard(person, true, entry.source) : '';
+      }
+      if (entry.kind === 'phone') {
+        const person = customer(entry.customerId);
+        if (!person) return '';
+        const service = latestServiceForCustomer(person.id);
+        const item = service || { id: person.id, customerId: person.id, service: 'Sem serviço', serviceDate: '', technician: '', status: '', recordKind: 'none' };
+        return makeCard(item, 'phone', entry.source, null, true, entry.source);
+      }
+      const record = serviceRecords().find(item => String(item.id) === entry.recordId && String(item.recordKind) === String(entry.recordKind));
+      if (!record) return '';
+      return makeCard(record, entry.kind, entry.source, null, true, entry.source);
+    }).filter(Boolean);
+    el('#noReturnQueue').innerHTML = cards.length ? cards.join('') : '<div class="empty-state">Nenhum contato foi movido para esta lista.</div>';
   }
 
   function renderQueues() {
@@ -470,7 +547,7 @@
     backlogLabel.hidden = !backlogWindow;
     backlogLabel.textContent = backlogWindow ? `Pendências do ciclo anterior: ${formatDate(backlogWindow.start)} a ${formatDate(backlogWindow.end)}.` : '';
     const records = serviceRecords();
-    const quality = records.filter(item => isQualityOrder(item, qualityWindows) && !qualityReturnCompleteForService(item));
+    const quality = records.filter(item => isQualityOrder(item, qualityWindows) && !qualityReturnCompleteForService(item) && !isNoReturn('Pesquisa de qualidade', item));
     const qualityMarkup = qualityWindows.map(cycle => {
       const cycleRecords = quality.filter(item => {
         const serviceDate = String(item.serviceDate || '').slice(0, 10);
@@ -481,12 +558,13 @@
       return `<section class="quality-cycle-group" data-quality-cycle-group="${escapeHtml(cycle.cycleId)}"><h2>${heading} · ${formatDate(cycle.start)} a ${formatDate(cycle.end)}</h2>${cards}</section>`;
     }).join('');
     el('#qualityQueue').innerHTML = qualityMarkup || '<div class="empty-state">Nenhum ciclo de pesquisa ativo neste momento.</div>';
-    const campaigns = records.filter(isCampaignOrder);
-    el('#campaignQueue').innerHTML = campaigns.length ? campaigns.map(item => makeCard(item, 'campaign', 'Campanha de seis meses')).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
-    const phonePeople = state.customers.filter(person => !state.contacts.some(c => String(c.customerId)===String(person.id) && isPhoneReturnMarked(c)));
-    el('#phoneQueue').innerHTML = phonePeople.length ? phonePeople.map(person => { const service=latestServiceForCustomer(person.id); return service ? makeCard(service,'phone','Contatos via telefone') : makeCard({id:person.id,customerId:person.id,service:'Sem serviço',serviceDate:'',technician:'',status:'',recordKind:'none'},'phone','Contatos via telefone'); }).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
-    const withoutOrders = state.customers.filter(isNoOsEligible);
-    el('#noOsQueue').innerHTML = withoutOrders.length ? withoutOrders.map(person => { const pending=state.contacts.filter(c=>String(c.customerId)===String(person.id)&&['Contato sem OS','Clientes sem OS','Cliente sem OS'].includes(c.type)&&!hasResponse(c)).sort((a,b)=>String(b.sentDate||'').localeCompare(String(a.sentDate||'')))[0]; const phone=preferredPhone(person); const wa=phone?`<button type="button" class="action" data-client-whatsapp="${escapeHtml(person.id)}" data-phone="${escapeHtml(phone)}">WhatsApp manual</button>`:''; const call=phone?`<a class="action" href="${escapeHtml(telHref(phone))}" aria-label="Ligar ${escapeHtml(phone)}">Ligar</a>`:''; return `<article class="contact-card noos-card"><div class="contact-head"><div><div class="contact-title">${escapeHtml(person.name)} <span class="badge pending">● Pendente</span></div></div></div><div class="noos-actions">${call}${wa.replace('WhatsApp manual','Abrir WhatsApp')}</div><div class="contact-details noos-meta"><span><strong>Telefone:</strong> ${escapeHtml(phone||'—')}</span><span><strong>Canal:</strong> ${escapeHtml(pending?.channel||'Não informado')}</span><span><strong>Próximo contato:</strong> ${formatDate(pending?.nextEligibility||'')}</span><span><strong>OS:</strong> Não informada</span></div><div class="workflow noos-workflow"><strong>Acompanhamento do contato</strong><label>Canal do contato<select data-noos-channel><option${pending?.channel==='Não informado'?' selected':''}>Não informado</option><option${pending?.channel==='WhatsApp'?' selected':''}>WhatsApp</option><option${pending?.channel==='Telefone'?' selected':''}>Telefone</option><option${pending?.channel==='Outro'?' selected':''}>Outro</option></select></label><div class="noos-status">Status: ${pending?.status||'Aguardando envio'}<br><small>Sem OS associada.</small></div><label>Data do envio (registro)<input type="date" data-noos-date value="${pending?.sentDate||dateISO()}"></label><label>Data do retorno<input type="date" data-noos-return-date value="${pending?.returnDate||dateISO()}"></label><label class="wide">Comentário/resposta do cliente<textarea data-noos-response maxlength="1000" placeholder="Registre aqui o que a pessoa respondeu."></textarea></label><div class="noos-buttons"><button type="button" class="secondary" data-noos-send="${escapeHtml(person.id)}">Marcar envio</button>${pending?`<button type="button" class="primary" data-noos-return="${escapeHtml(pending.id)}">Marcar retorno</button>`:`<button type="button" class="primary" data-noos-new-return="${escapeHtml(person.id)}">Marcar retorno</button>`}</div><span class="notice" aria-live="polite"></span></div></article>`; }).join('') : '<div class="empty-state">Nenhum cliente sem OS pendente.</div>';
+    const campaigns = records.filter(item => isCampaignOrder(item) && !isNoReturn('Campanha 6+ meses', item));
+    el('#campaignQueue').innerHTML = campaigns.length ? campaigns.map(item => makeCard(item, 'campaign', 'Campanha 6+ meses')).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
+    const phonePeople = state.customers.filter(person => !state.contacts.some(c => String(c.customerId) === String(person.id) && isPhoneReturnMarked(c)) && !isNoReturn('Contatos via telefone', { id: person.id, customerId: person.id }));
+    el('#phoneQueue').innerHTML = phonePeople.length ? phonePeople.map(person => { const service = latestServiceForCustomer(person.id); return service ? makeCard(service, 'phone', 'Contatos via telefone') : makeCard({ id: person.id, customerId: person.id, service: 'Sem serviço', serviceDate: '', technician: '', status: '', recordKind: 'none' }, 'phone', 'Contatos via telefone'); }).join('') : '<div class="empty-state">Nenhum cliente pendente nesta lista.</div>';
+    const withoutOrders = state.customers.filter(person => isNoOsEligible(person) && !isNoReturn('Clientes sem OS', person));
+    el('#noOsQueue').innerHTML = withoutOrders.length ? withoutOrders.map(person => makeNoOsCard(person)).join('') : '<div class="empty-state">Nenhum cliente sem OS pendente.</div>';
+    renderNoReturnQueue();
   }
 
   function fullContact(contact) {
@@ -905,6 +983,13 @@
   document.addEventListener('click', async event => {
     const button = event.target.closest('button');
     if (!button) return;
+    if (button.dataset.noReturn) {
+      try { moveToNoReturn(button.dataset.noReturnSource, button.dataset.noReturnKind, {
+        id: button.dataset.noReturnId, customerId: button.dataset.noReturnCustomer, recordKind: button.dataset.noReturnRecordKind
+      }); } catch (error) { showError(error.message); }
+      return;
+    }
+    if (button.dataset.noReturnUndo) { try { undoNoReturn(button.dataset.noReturnUndo); } catch (error) { showError(error.message); } return; }
     if (button.dataset.homeNav) {
       const link = all('.nav-link').find(candidate => candidate.dataset.page === button.dataset.homeNav);
       if (link) go(button.dataset.homeNav, link);
