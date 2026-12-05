@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="googlebot" content="noindex,nofollow,noarchive">
+  <title>CRM Conceito Ar — Relacionamento</title>
+  <link rel="stylesheet" href="/app/style.css">
+  <link rel="stylesheet" href="/app/alignment.css">
+  <script src="/app/service-catalog.js" defer></script>
+  <script src="/app/app.js" defer></script>
+</head>
+<body>
+  <div class="shell home-mode" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AC</div>
+        <div><div class="brand-title">CRM CONCEITO AR</div><div class="brand-sub">SOLUÇÕES EM<br>CLIMATIZAÇÃO</div></div>
+      </div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-link active" data-page="home"><span class="nav-icon">⌂</span>Visão geral</button>
+        <button class="nav-link" data-page="clients"><span class="nav-icon">♙</span>Clientes</button>
+        <button class="nav-link" data-page="quality"><span class="nav-icon">▤</span>Pesquisa de qualidade</button>
+        <button class="nav-link" data-page="campaign"><span class="nav-icon">◉</span>Campanha 6+ meses</button>
+        <button class="nav-link" data-page="contacts"><span class="nav-icon">◌</span>Contatos via telefone</button>
+        <button class="nav-link" data-page="no-os"><span class="nav-icon">◷</span>Clientes sem OS</button>
+        <button class="nav-link" data-page="services"><span class="nav-icon">▣</span>Serviços</button>
+        <button class="nav-link" data-page="history"><span class="nav-icon">▤</span>Histórico</button>
+      </nav><div class="sidebar-foot">CRM Conceito Ar</div>
+    </aside>
+
+    <main class="main">
+      <div id="globalError" class="global-error" role="alert" hidden></div>
+            <section class="page active" id="page-home">
+        <header class="topline"><div><div class="eyebrow">Relacionamento com clientes</div><h1>Central de relacionamento</h1><p class="subtitle">Resumo numérico das campanhas e contatos.</p></div><div class="row-actions"><button type="button" class="primary" id="refreshHome">Atualizar indicadores</button><button type="button" class="primary" data-open="customer">+ Novo cliente</button></div></header>
+        <section class="kpis" aria-label="Indicadores">
+          <article class="kpi red"><div class="kpi-label">Aguardam contato</div><div class="kpi-value" data-kpi="pending">0</div></article>
+          <article class="kpi green"><div class="kpi-label">Contatos registrados</div><div class="kpi-value" data-kpi="contacts">0</div></article>
+          <article class="kpi cyan"><div class="kpi-label">Elegíveis para reativação</div><div class="kpi-value" data-kpi="campaign">0</div></article>
+        </section>
+        <section class="kpis contact-kpis">
+          <article class="kpi green"><div class="kpi-label">Clientes contatados hoje</div><div class="kpi-value" data-kpi="today">0</div></article>
+          <article class="kpi purple"><div class="kpi-label">Clientes contactados no mês</div><div class="kpi-value" data-kpi="month">0</div></article>
+        </section>
+        <h2 class="summary-section-title">Resumo numérico das outras abas</h2>
+        <section class="summary-grid" aria-label="Resumo numérico das outras abas">
+          <article class="summary-card" data-summary="campaign"><h3><button type="button" class="summary-title" data-home-nav="campaign"><span>Campanha 6+ meses</span><span class="summary-arrow" aria-hidden="true">↗</span></button></h3>
+            <div class="summary-row"><span>Elegíveis</span><strong><span data-kpi="campaignCustomers">0</span><small>clientes</small></strong></div>
+            <div class="summary-row"><span>Campanhas enviadas</span><strong><span data-kpi="campaignSent">0</span><small>campanhas</small></strong></div>
+            <div class="summary-row"><span>Respostas recebidas</span><strong><span data-kpi="campaignDone">0</span><small>respostas</small></strong></div>
+            <div class="summary-row"><span>Respostas por receber</span><strong><span data-kpi="campaignWaiting">0</span><small>respostas</small></strong></div>
+          </article>
+          <article class="summary-card" data-summary="quality"><h3><button type="button" class="summary-title" data-home-nav="quality"><span>Pesquisa de qualidade</span><span class="summary-arrow" aria-hidden="true">↗</span></button></h3>
+            <div class="summary-row"><span>Elegíveis</span><strong><span data-kpi="qualityCustomers">0</span><small>clientes</small></strong></div>
+            <div class="summary-row"><span>Pesquisas enviadas</span><strong><span data-kpi="qualitySent">0</span><small>envios</small></strong></div>
+            <div class="summary-row"><span>Respostas recebidas</span><strong><span data-kpi="qualityDone">0</span><small>respostas</small></strong></div>
+            <div class="summary-row"><span>Respostas por receber</span><strong><span data-kpi="qualityWaiting">0</span><small>respostas</small></strong></div>
+          </article>
+          <article class="summary-card" data-summary="phone"><h3><button type="button" class="summary-title" data-home-nav="contacts"><span>Contatos via telefone</span><span class="summary-arrow" aria-hidden="true">↗</span></button></h3>
+            <div class="summary-row"><span>Clientes elegíveis</span><strong><span data-kpi="phoneEligible">0</span><small>clientes</small></strong></div>
+            <div class="summary-row"><span>Ligações atendidas</span><strong><span data-kpi="phoneAttended">0</span><small>ligações</small></strong></div>
+            <div class="summary-row"><span>Ligações não atendidas</span><strong><span data-kpi="phoneMissed">0</span><small>ligações</small></strong></div>
+            <div class="summary-row"><span>Retorno dos clientes</span><strong><span data-kpi="phoneResponses">0</span><small>retornos</small></strong></div>
+          </article>
+          <article class="summary-card" data-summary="no-os"><h3><button type="button" class="summary-title" data-home-nav="no-os"><span>Clientes sem OS</span><span class="summary-arrow" aria-hidden="true">↗</span></button></h3>
+            <div class="summary-row"><span>Elegíveis</span><strong><span data-kpi="noOsEligible">0</span><small>clientes</small></strong></div>
+            <div class="summary-row"><span>Mensagem enviada</span><strong><span data-kpi="noOsSent">0</span><small>mensagens</small></strong></div>
+            <div class="summary-row"><span>Retorno</span><strong><span data-kpi="noOsReturns">0</span><small>retornos</small></strong></div>
+          </article>
+        </section>
+      </section>
+
+      <section class="page" id="page-clients">
+        <header class="topline"><div><div class="eyebrow">Relacionamento com clientes</div><h1>Clientes</h1><p class="subtitle">Consulte, cadastre e atualize os clientes e seus últimos serviços.</p></div><div class="row-actions"><button type="button" class="primary" data-open="customer">+ Novo cliente</button></div></header>
+        <section class="client-directory-panel" aria-label="Todos os clientes">
+          <div class="client-directory-panel-heading"><div><h2>Todos os clientes</h2><p>Pesquise e confira os dados de contato e o último serviço.</p></div><button type="button" id="refreshClientDirectory">Atualizar</button></div>
+          <section class="client-list-toolbar" aria-label="Busca e filtros da lista de clientes">
+            <label>Buscar<input id="clientDirectorySearch" type="search" autocomplete="off" placeholder="Nome, endereço, telefone, e-mail, serviço ou OS"></label>
+            <label>Origem<select id="clientDirectorySource"><option value="all">Todas as origens</option><option value="quality">Pesquisa de qualidade</option><option value="campaign">Campanha 6+ meses</option><option value="phone">Contatos via telefone</option><option value="no-os">Clientes sem OS</option><option value="history-os">Histórico por OS</option></select></label>
+            <label>Status<select id="clientDirectoryStatus"><option value="all">Todos</option><option value="active">Cadastro / aberto</option><option value="completed">Concluído</option><option value="has-phone">Com telefone</option><option value="no-phone">Sem telefone</option></select></label>
+            <p id="clientDirectoryCount" aria-live="polite">Carregando clientes…</p>
+          </section>
+          <div class="client-list-scroll">
+            <div class="client-list-header" aria-hidden="true"><span>Cliente</span><span>Endereço</span><span>Telefone</span><span>E-mail</span><span>Último serviço</span><span>Data</span><span>Ações</span></div>
+            <ul id="customerList" class="contact-list client-directory" aria-label="Lista de clientes"></ul>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-quality">
+        <header class="topline"><div><div class="eyebrow">Acompanhamento pós-serviço</div><h1>Pesquisa de qualidade</h1><p class="subtitle">Ciclo excepcional: 01/07/2026–30/11/2026; depois, períodos de quatro meses. Ciclo ativo: <strong id="qualityCycleLabel">—</strong>. <span id="qualityBacklogCycleLabel" hidden></span></p></div></header>
+        <div class="contact-list" id="qualityQueue"></div>
+      </section>
+
+      <section class="page" id="page-campaign">
+        <header class="topline"><div><div class="eyebrow">Reativação de clientes</div><h1>Campanha de seis meses</h1><p class="subtitle">Clientes com serviço há pelo menos seis meses.</p></div></header>
+        <div class="contact-list" id="campaignQueue"></div>
+      </section>
+
+      <section class="page" id="page-contacts">
+        <header class="topline"><div><div class="eyebrow">Registro de contato</div><h1>Contatos via telefone</h1><p class="subtitle">Todos os clientes ainda sem retorno registrado, com ou sem serviço ou telefone.</p></div></header>
+        <div class="contact-list" id="phoneQueue"></div>
+      </section>
+
+      <section class="page" id="page-no-os">
+        <header class="topline"><div><div class="eyebrow">Acompanhamento</div><h1>Clientes sem OS</h1><p class="subtitle">Clientes sem ordem de serviço associada.</p></div><span class="preview-badge">Sem OS</span></header>
+        <div class="contact-list" id="noOsQueue"></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <header class="topline"><div><div class="eyebrow">Acompanhamento de atendimento</div><h1>Histórico</h1><p class="subtitle">Contatos, ordens de serviço e resumos em seções separadas.</p></div><span class="preview-badge">Registros do CRM</span></header>
+        <section class="history-record-group" id="history-contacts-section" aria-labelledby="history-contacts-heading">
+          <h2 class="history-section-title" id="history-contacts-heading">Histórico de contatos</h2>
+          <section class="history-panel">
+            <div class="contact-history-controls contact-history-toolbar">
+              <label for="search">Buscar cliente, OS, serviço ou resposta<input id="search" type="search" placeholder="Ex.: nome do cliente ou serviço" autocomplete="off" aria-label="Buscar no histórico"></label>
+              <label for="filterType">Tipo de contato<select id="filterType"><option value="all">Todos os tipos</option><option value="campaign">Campanha 6+ meses</option><option value="quality">Pesquisa de qualidade</option><option value="phone">Ligação telefônica</option><option value="whatsapp">WhatsApp</option><option value="no-os">Clientes sem OS</option></select></label>
+              <label for="filterStatus">Visão<select id="filterStatus"><option value="all" selected>Todos os contatos</option><option value="open">Pendentes/ativos</option><option value="completed">Clientes concluídos</option><option value="undone">Retorno desfeito</option></select></label>
+              <label for="filterMonth">Mês do relatório<input id="filterMonth" type="month" aria-label="Filtrar mês"></label>
+              <button id="exportCsv" type="button" class="secondary history-export-button">Exportar planilha CSV</button>
+            </div>
+            <div class="contact-history-meta"><span id="historyCount" aria-live="polite"></span><span id="historyExportStatus" aria-live="polite">O CSV usa os filtros atuais.</span></div>
+            <div class="table-wrap contact-history-table-wrap">
+              <table class="contact-history-table">
+                <thead><tr><th>Cliente</th><th>OS / serviço</th><th>Tipo de contato</th><th>Data do envio/contato</th><th>Data do retorno</th><th>Resposta do cliente</th><th>Próxima elegibilidade</th><th>Status / auditoria</th><th>Ações</th></tr></thead>
+                <tbody id="historyRows"></tbody>
+              </table>
+            </div>
+            <div class="empty-state contact-history-empty" id="historyEmpty" hidden>Nenhum contato corresponde aos filtros.</div>
+          </section>
+        </section>
+        <section class="history-record-group" id="history-orders-section" aria-labelledby="history-orders-heading">
+          <div class="history-record-heading"><div><h2 class="history-section-title" id="history-orders-heading">Ordens de serviço</h2><p>Registros operacionais existentes, preservados como foram recebidos.</p></div></div>
+          <ul class="contact-list" id="orderRecordList" aria-label="Histórico de ordens de serviço"></ul>
+        </section>
+        <section class="history-record-group" id="history-summaries-section" aria-labelledby="history-summaries-heading">
+          <div class="history-record-heading"><div><h2 class="history-section-title" id="history-summaries-heading">Resumos de serviço</h2><p>Registros operacionais sem OS, separados do histórico de contatos.</p></div></div>
+          <ul class="contact-list" id="summaryRecordList" aria-label="Histórico de resumos de serviço"></ul>
+        </section>
+      </section>
+
+      <section class="page" id="page-services">
+        <header class="topline"><div><div class="eyebrow">Catálogo oficial · tabela A7 · agosto de 2026</div><h1>Serviços</h1><p class="subtitle">Somente serviços e valores da tabela oficial. Valores em reais (R$).</p></div></header>
+        <div id="serviceCatalog" class="service-catalog" aria-label="Catálogo oficial de serviços"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* Alinhamento da lista real de Clientes e do Histórico pesquisável. */
+#page-clients{max-width:none}
+#page-clients .client-directory-panel{padding:16px;border:1px solid rgba(73,98,116,.5);border-radius:12px;background:rgba(17,28,39,.72);box-shadow:0 8px 28px #0002}
+#page-clients .client-directory-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:10px}
+#page-clients .client-directory-panel-heading h2{margin:0;font-size:16px;color:#eef5f7}
+#page-clients .client-directory-panel-heading p{margin:4px 0 0;color:#9fb0ba;font-size:10px}
+#page-clients #refreshClientDirectory{min-height:34px;padding:7px 13px;border:1px solid #4b6675;border-radius:8px;background:#243846;color:#e8f5f7;font:750 10px system-ui,sans-serif;cursor:pointer}
+#page-clients .client-list-toolbar{display:grid;grid-template-columns:minmax(250px,2fr) minmax(190px,1fr) minmax(175px,.9fr) auto;gap:10px;align-items:end;margin:0 0 8px;padding:10px;border:1px solid rgba(77,107,120,.42);border-radius:10px;background:rgba(10,20,29,.5)}
+#page-clients .client-list-toolbar label{display:grid;gap:5px;color:#c6d4db;font-size:10px;font-weight:750}
+#page-clients .client-list-toolbar input,#page-clients .client-list-toolbar select{min-width:0;min-height:34px;padding:7px 10px;border:1px solid #425663;border-radius:7px;background:#111c26;color:#eef6f7;font:inherit;font-size:10px}
+#page-clients #clientDirectoryCount{margin:0 4px 8px 0;color:#b9c9d0;font-size:10px;font-weight:750;white-space:nowrap}
+#page-clients .client-list-scroll{width:100%;overflow:auto}
+#page-clients .client-list-header,#page-clients .client-row-main{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(135px,1.1fr) minmax(115px,.9fr) minmax(130px,1fr) minmax(155px,1.25fr) minmax(78px,.6fr) minmax(285px,2.25fr);gap:10px;align-items:center;min-width:1080px}
+#page-clients .client-list-header{padding:8px 12px;color:#92a9b4;text-transform:uppercase;letter-spacing:.06em;font-size:8px;font-weight:850}
+#page-clients .client-directory{display:flex;flex-direction:column;gap:0;min-width:1080px;padding:0;margin:0;list-style:none}
+#page-clients .client-directory-row{display:block;min-width:0;min-height:unset;padding:0;border:0;border-top:1px solid rgba(89,109,122,.34);border-radius:0;background:rgba(13,23,32,.35);box-shadow:none;overflow:visible}
+#page-clients .client-row-main{padding:15px 12px}
+#page-clients .client-list-cell{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:#dce7eb;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+#page-clients .client-list-cell strong{font-size:10px;color:#f2f7f8}
+#page-clients .client-list-cell small{color:#8fa3ae;font-size:8px}
+#page-clients .client-actions{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px}
+#page-clients .client-actions .action{min-height:27px;padding:5px 7px;font-size:8px;white-space:nowrap}
+#page-clients .client-row-workflow{padding:0 12px 9px;border-top:1px dashed rgba(89,109,122,.35)}
+#page-clients .client-row-workflow summary{padding:8px 0;color:#8fdde0;font-size:9px;font-weight:800;cursor:pointer}
+#page-clients .client-row-workflow-panel{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:8px;align-items:end}
+#page-clients .client-row-workflow-panel label{display:grid;gap:4px;color:#b9c8d0;font-size:9px;font-weight:700}
+#page-clients .client-row-workflow-panel .wide{grid-column:span 2}
+#page-clients .client-row-workflow-panel input,#page-clients .client-row-workflow-panel select,#page-clients .client-row-workflow-panel textarea{width:100%;min-width:0;padding:7px;border:1px solid #40515f;border-radius:7px;background:#141d27;color:#f1f6f8;font:inherit;font-size:10px}
+#page-clients .client-row-workflow-panel textarea{min-height:54px;resize:vertical}
+#page-history .history-panel{padding:16px;border-radius:12px}
+#page-history .contact-history-toolbar{display:grid;grid-template-columns:minmax(190px,1.4fr) minmax(155px,.8fr) minmax(145px,.7fr) minmax(145px,.7fr) auto;gap:10px;align-items:end;margin:4px 0 12px}
+#page-history .contact-history-toolbar label{display:grid;gap:6px;color:#b9c8d0;font-size:10px;font-weight:750}
+#page-history .contact-history-toolbar input,#page-history .contact-history-toolbar select{width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid #40515f;border-radius:9px;background:#141d27;color:#f1f6f8;font:inherit;font-size:11px}
+#page-history .history-export-button{min-height:40px;padding:9px 13px;border:1px solid #2d8b91;border-radius:9px;background:#17636a;color:#fff;font:inherit;font-size:10px;font-weight:850;cursor:pointer;white-space:nowrap}
+#page-history .contact-history-meta{display:flex;justify-content:space-between;gap:12px;margin:10px 0;color:#98aab5;font-size:10px}
+#page-history .contact-history-meta span:first-child{color:#c6d4db;font-weight:750}
+#page-history .contact-history-table-wrap{width:100%;overflow:auto;border:1px solid #344451;border-radius:10px}
+#page-history .contact-history-table{width:100%;min-width:1080px;border-collapse:collapse;text-align:left;table-layout:fixed}
+#page-history .contact-history-table th{padding:9px 5px;background:#1a2631;color:#9fb2bd;font-size:8px;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+#page-history .contact-history-table td{padding:9px 5px;border-top:1px solid #33424e;color:#dce5e9;font-size:9px;vertical-align:top;overflow-wrap:anywhere}
+#page-history .contact-history-table td:first-child{font-weight:800;color:#f0f5f7}
+#page-history .contact-history-table td:nth-child(2){color:#9fdde0}
+#page-history .contact-history-table td:nth-child(6){max-width:270px;white-space:pre-wrap;line-height:1.45}
+#page-history .contact-history-table td:nth-child(4),#page-history .contact-history-table td:nth-child(5),#page-history .contact-history-table td:nth-child(7){white-space:nowrap}
+#page-history .contact-history-table td .row-actions{display:flex;gap:5px;flex-wrap:wrap}
+#page-history .contact-history-table td .action{min-height:27px;padding:5px 7px;font-size:8px}
+#page-history .contact-history-empty{padding:22px;text-align:center;color:#9fb2bd;font-size:11px}
+@media(min-width:851px){
+  #page-home .topline,#page-history .topline,#page-no-os .topline{height:102px;min-height:102px;padding:12px 16px;align-items:center}
+  #page-home .topline{margin-bottom:18px}
+  #page-home .topline h1,#page-history .topline h1,#page-no-os .topline h1{font-size:29px;line-height:1.12;margin:4px 0}
+  #page-home .subtitle,#page-history .subtitle,#page-no-os .subtitle{font-size:12px;line-height:1.5;margin:0}
+  #page-home .row-actions button{min-height:40px;padding:9px 13px;font-size:10px}
+  #page-home>.kpis:not(.contact-kpis){margin:18px 0 13px}
+  #page-home>.contact-kpis{margin:0 0 18px}
+  #page-home .summary-section-title{margin:18px 0 11px}
+  #page-history .contact-history-meta{margin:6px 0}
+  #page-no-os .noos-card{padding:10px!important}
+  #page-no-os .contact-head{gap:5px;padding-bottom:6px}
+  #page-no-os .noos-actions{gap:5px;margin:6px 0;padding-bottom:6px}
+  #page-no-os .noos-meta{gap:2px;line-height:1.25;margin:3px 0 6px}
+  #page-no-os .noos-workflow{padding:7px!important;gap:3px}
+  #page-no-os .noos-workflow label{gap:3px;line-height:1.25}
+  #page-no-os .noos-workflow select,#page-no-os .noos-workflow input{min-height:27px;padding:5px}
+#page-no-os .noos-workflow textarea{height:40px;min-height:40px;padding:5px}
+#page-no-os .noos-buttons button{min-height:28px;padding:5px 4px;font-size:9px}
+}
+@media(max-width:1050px){#page-clients .client-list-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}#page-history .contact-history-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#page-clients .client-directory-panel{padding:10px}#page-clients .client-directory-panel-heading{align-items:flex-start}#page-clients .client-list-toolbar,#page-history .contact-history-toolbar{grid-template-columns:1fr}#page-clients .client-row-workflow-panel{grid-template-columns:1fr 1fr}#page-history .contact-history-meta{flex-direction:column;gap:5px}}
+
+/* Refinamentos para aproximar a prévia aprovada sem remover controlos funcionais. */
+#page-home .row-actions #refreshHome{border-color:#2d8b91;background:#17636a;color:#fff}
+#page-history .preview-badge,#page-no-os .preview-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:7px 11px;border:1px solid rgba(95,164,170,.42);border-radius:999px;background:rgba(28,63,72,.48);color:#a9d3d7;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+#page-no-os .badge.pending{border:1px solid rgba(238,103,139,.55);background:rgba(121,38,67,.58);color:#ff9ab6}
+#page-no-os .noos-actions .action{border-color:#318c93;background:#247d84;color:#efffff}
+#page-history .contact-history-table td .row-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:4px}
+#page-history .contact-history-table td .row-actions .action{width:100%;min-width:0;min-height:26px;padding:4px 4px;font-size:8px;line-height:1.1;white-space:normal;overflow-wrap:anywhere;text-align:center}
+@media(max-width:850px){#page-history .contact-history-table td .row-actions{grid-template-columns:1fr}#page-history .preview-badge,#page-no-os .preview-badge{margin-top:8px}}
+
+/* A Pesquisa de qualidade pode apresentar pendências de mais do que um ciclo. */
+#page-quality #qualityBacklogCycleLabel{display:inline-block;margin-top:4px;color:#9fdde0;font-weight:750}
+#page-quality #qualityQueue{display:block}
+#page-quality .quality-cycle-group{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:start;margin:0 0 22px}
+#page-quality .quality-cycle-group h2{grid-column:1/-1;margin:0;padding:9px 12px;border-left:3px solid #43c8cd;border-radius:6px;background:rgba(26,55,67,.72);color:#d9f4f5;font-size:12px;line-height:1.4}
+#page-quality .quality-cycle-group .empty-state{grid-column:1/-1}
+#page-quality .quality-cycle-group .contact-card{margin:0}
+@media(max-width:1319px){#page-quality .quality-cycle-group{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1039px){#page-quality .quality-cycle-group{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:779px){#page-quality .quality-cycle-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:639px){#page-quality .quality-cycle-group{grid-template-columns:1fr}}
+@media(max-width:700px){#page-quality .quality-cycle-group{gap:8px;margin-bottom:16px}#page-quality .quality-cycle-group h2{font-size:11px}}
+
+/* Catálogo estático da tabela A7; valores e categorias não vêm dos registros editáveis antigos. */
+#page-services .service-catalog{display:grid;gap:14px;min-width:0}
+#page-services .catalog-category{min-width:0;overflow:hidden;border:1px solid rgba(73,98,116,.62);border-radius:12px;background:linear-gradient(150deg,rgba(30,43,55,.96),rgba(17,27,38,.94));box-shadow:0 8px 24px #0002}
+#page-services .catalog-category-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid rgba(83,111,126,.38);background:rgba(25,53,65,.6)}
+#page-services .catalog-category-heading h2{margin:0;color:#e5f6f7;font-size:15px;line-height:1.35}
+#page-services .catalog-category-heading .badge{flex:0 0 auto;border:1px solid rgba(80,196,202,.4);background:rgba(27,68,76,.62);color:#a7e8e9}
+#page-services .catalog-items{display:grid;gap:0;margin:0;padding:0;list-style:none}
+#page-services .catalog-item{display:grid;grid-template-columns:minmax(220px,1.1fr) minmax(360px,1.5fr);gap:14px;align-items:center;min-width:0;padding:13px 16px;border-bottom:1px solid rgba(88,109,122,.28)}
+#page-services .catalog-item:last-child{border-bottom:0}
+#page-services .catalog-item-copy{min-width:0}
+#page-services .catalog-item-copy h3{margin:0;color:#eff7f8;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+#page-services .catalog-item-copy p{margin:4px 0 0;color:#9db0ba;font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+#page-services .catalog-price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+#page-services .catalog-price-cell{display:grid;align-content:center;gap:3px;min-width:0;min-height:45px;padding:6px 8px;border:1px solid rgba(75,101,115,.45);border-radius:8px;background:rgba(10,20,29,.48)}
+#page-services .catalog-price-cell small,#page-services .catalog-price-text span{color:#91a8b3;font-size:8px;line-height:1.25;overflow-wrap:anywhere}
+#page-services .catalog-price-cell strong,#page-services .catalog-price-text strong{color:#a8ece5;font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+#page-services .catalog-price-text{display:grid;gap:3px;justify-items:start;min-width:0;padding:6px 9px;border-left:2px solid #42c7cc}
+#page-services .catalog-notes{display:grid;gap:4px;padding:0 16px 12px;color:#9fb2bd;font-size:9px;line-height:1.5}
+#page-services .catalog-notes p{margin:0}
+
+/* O Histórico mantém contatos, ordens e resumos em painéis semanticamente distintos. */
+#page-history .history-record-group{min-width:0;margin:0 0 18px}
+#page-history .history-section-title{margin:0 0 9px;color:#e5f6f7;font-size:15px;line-height:1.35}
+#page-history .history-record-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:8px}
+#page-history .history-record-heading h2{margin:0 0 3px}
+#page-history .history-record-heading p{margin:0;color:#96aab5;font-size:10px;line-height:1.4}
+#page-history #orderRecordList,#page-history #summaryRecordList{gap:8px;margin:0}
+#page-history #orderRecordList .contact-card,#page-history #summaryRecordList .contact-card{padding:12px 14px}
+#page-history #orderRecordList .contact-title,#page-history #summaryRecordList .contact-title{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#page-history #orderRecordList .contact-details,#page-history #summaryRecordList .contact-details{gap:6px 16px;margin-top:6px;font-size:9px}
+
+@media(max-width:850px){
+  #page-services .catalog-item{grid-template-columns:minmax(0,1fr);gap:8px;padding:11px 12px}
+  #page-services .catalog-category-heading{align-items:flex-start;padding:12px}
+  #page-services .catalog-category-heading h2{font-size:13px}
+  #page-services .catalog-price-grid{gap:4px}
+  #page-services .catalog-price-cell{padding:6px 5px}
+  #page-services .catalog-price-cell small{font-size:7px}
+  #page-services .catalog-price-cell strong{font-size:9px}
+  #page-history .history-record-group{margin-bottom:14px}
+}
+@media(max-width:430px){
+  #page-services .catalog-item{padding:10px}
+  #page-services .catalog-price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #page-services .catalog-price-cell{min-height:43px}
+  #page-services .catalog-category-heading .badge{font-size:8px}
+  #page-history .history-panel{padding:10px}
+}
