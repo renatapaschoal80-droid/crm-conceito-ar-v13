@@ -527,7 +527,9 @@
       if (entry.kind === 'phone') {
         const person = customer(entry.customerId);
         if (!person) return '';
-        const service = latestServiceForCustomer(person.id);
+        const service = entry.recordKind
+          ? serviceRecords().find(item => String(item.id) === entry.recordId && String(item.recordKind) === String(entry.recordKind))
+          : null;
         const item = service || { id: person.id, customerId: person.id, service: 'Sem serviço', serviceDate: '', technician: '', status: '', recordKind: 'none' };
         return makeCard(item, 'phone', entry.source, null, true, entry.source);
       }
